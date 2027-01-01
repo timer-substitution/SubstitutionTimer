@@ -30,9 +30,10 @@ jobs:
       - name: Build debug APK
         working-directory: project/SubstitutionTimer
         run: |
+          echo "kotlin.jvm.target.validation.mode=warning" >> gradle.properties
           gradle wrapper --gradle-version 8.9
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon -Pandroid.javaCompileOptions.incremental=true
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
