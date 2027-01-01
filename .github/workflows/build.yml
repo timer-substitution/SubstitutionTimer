@@ -28,7 +28,7 @@ jobs:
           /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build debug APK
-        working-directory: project
+        working-directory: project/SubstitutionTimer
         run: |
           gradle wrapper --gradle-version 8.9
           chmod +x gradlew
@@ -38,5 +38,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: app-debug
-          path: project/app/build/outputs/apk/debug/*.apk
-        
+          path: project/SubstitutionTimer/app/build/outputs/apk/debug/*.apk
